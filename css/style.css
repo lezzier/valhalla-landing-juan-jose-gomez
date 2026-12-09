@@ -1,13 +1,13 @@
 :root {
     --color-bg: #0D121C;
-    --color-surface: #1C2333; 
-    --color-footer: #1E293B; 
+    --color-surface: #1C2333;
+    --color-footer: #1E293B;
     --color-accent: #D6F98A;
-    --color-text: #FFFFFF; 
-    --color-muted: #8A93A6; 
-    --color-on-accent: #0D121C; 
-    --color-error: #FF6B6B; 
-    
+    --color-text: #FFFFFF;
+    --color-muted: #8A93A6;
+    --color-on-accent: #0D121C;
+    --color-error: #FF6B6B;
+
     --font-family: 'Inter', sans-serif;
 
     --fw-regular: 400;
@@ -17,5 +17,955 @@
 
     --radius-tarjeta: 24px;
     --radius-pildora: 999px;
+    
+    --xs: 0.5rem;
+    --sm: 1rem;
+    --md: 1.5rem;
+    --lg: 2rem;
+    --xl: 3rem;
+    --xxl: 5rem;
+}
 
+
+/* ========================================
+   2. RESET Y ESTILOS GENERALES
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    font-weight: var(--fw-regular);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: var(--fw-bold);
+}
+
+h2 {
+    font-size: 1.8rem;
+    font-weight: var(--fw-semibold);
+}
+
+h3 {
+    font-size: 1.1rem;
+    font-weight: var(--fw-semibold);
+}
+
+p {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   3. CLASES REUTILIZABLES
+======================================== */
+
+.contenedor {
+    width: 90%;
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--xs);
+
+    padding: 0.8rem 1.5rem;
+
+    border: none;
+    border-radius: var(--radius-pildora);
+
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+
+    font-size: 0.85rem;
+    font-weight: var(--fw-semibold);
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.btn:hover {
+    background-color: var(--color-text);
+    transform: translateY(-2px);
+}
+
+.etiqueta {
+    display: inline-block;
+
+    padding: 0.25rem 0.75rem;
+    margin-bottom: var(--sm);
+
+    background-color: var(--color-surface);
+    color: var(--color-accent);
+
+    border-radius: var(--radius-pildora);
+
+    font-size: 0.75rem;
+    font-weight: var(--fw-medium);
+}
+
+.encabezado-seccion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sm);
+}
+
+.encabezado-seccion .etiqueta {
+    margin-bottom: 0;
+}
+
+/* Oculta visualmente los label sin afectar su accesibilidad */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ========================================
+   4. FONDO GENERAL
+======================================== */
+
+body {
+    background-image:
+        radial-gradient(
+            ellipse at 0% 5%,
+            rgba(214, 249, 138, 0.13),
+            transparent 25%
+        ),
+        radial-gradient(
+            ellipse at 100% 55%,
+            rgba(214, 249, 138, 0.08),
+            transparent 25%
+        ),
+        radial-gradient(
+            ellipse at 0% 85%,
+            rgba(214, 249, 138, 0.07),
+            transparent 20%
+        );
+
+    background-repeat: no-repeat;
+}
+
+
+/* ========================================
+   5. HEADER Y NAVEGACIÓN
+======================================== */
+
+.encabezado {
+    padding-block: var(--md);
+}
+
+.contenedor-navegacion {
+    width: 90%;
+    max-width: 1200px;
+    margin-inline: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--md);
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: var(--fw-bold);
+}
+
+.navegacion-principal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sm);
+}
+
+.navegacion-principal a {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+
+    transition: color 0.3s ease;
+}
+
+.navegacion-principal a:hover {
+    color: var(--color-accent);
+}
+
+
+/* ========================================
+   6. HERO
+======================================== */
+
+.hero {
+    position: relative;
+
+    padding-block: var(--xxl);
+
+    text-align: center;
+}
+
+/* Líneas diagonales decorativas de la referencia */
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image: repeating-linear-gradient(
+        60deg,
+        transparent 0,
+        transparent 39px,
+        rgba(214, 249, 138, 0.06) 40px,
+        transparent 41px
+    );
+
+    mask-image: radial-gradient(
+        ellipse at top left,
+        black,
+        transparent 65%
+    );
+
+    pointer-events: none;
+}
+
+.hero .contenedor {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--md);
+}
+
+.hero h1 {
+    max-width: 950px;
+    color: var(--color-accent);
+}
+
+.hero h1 span {
+    color: var(--color-text);
+}
+
+.hero p {
+    max-width: 600px;
+}
+
+
+/* ========================================
+   7. FORMULARIOS
+======================================== */
+
+.suscribirse,
+.boletin form {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: 440px;
+
+    padding: 0.2rem;
+
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-pildora);
+}
+
+.suscribirse input,
+.boletin input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 0.7rem var(--sm);
+
+    background-color: transparent;
+    color: var(--color-text);
+
+    border: none;
+    border-radius: var(--radius-pildora);
+    outline: none;
+
+    font-size: 0.8rem;
+}
+
+input::placeholder {
+    color: var(--color-muted);
+}
+
+.suscribirse:focus-within,
+.boletin form:focus-within {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.suscribirse .btn,
+.boletin .btn {
+    flex-shrink: 0;
+}
+
+.boletin form {
+    margin-top: var(--md);
+}
+
+
+/* ========================================
+   8. NOSOTROS
+======================================== */
+
+#nosotros {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: var(--lg);
+
+    padding-block: var(--xxl);
+}
+
+.contenido-nosotros {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sm);
+}
+
+.contenido-nosotros .etiqueta {
+    margin-bottom: 0;
+}
+
+.contenido-nosotros .btn {
+    margin-top: var(--xs);
+}
+
+.imagen-nosotros {
+    overflow: hidden;
+    border-radius: var(--radius-tarjeta);
+}
+
+.imagen-nosotros img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+}
+
+
+/* ========================================
+   9. SERVICIOS
+======================================== */
+
+#servicios {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: var(--lg);
+
+    padding-block: var(--xxl);
+}
+
+.lista-servicios {
+    display: flex;
+    flex-direction: column;
+    gap: var(--md);
+}
+
+.tarjeta-servicio {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sm);
+}
+
+.icono-servicio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 3rem;
+    height: 3rem;
+
+    background-color: var(--color-accent);
+    border-radius: 50%;
+}
+
+.icono-servicio img {
+    width: 1.5rem;
+    height: 1.5rem;
+
+    object-fit: contain;
+}
+
+.contenido-servicio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--xs);
+}
+
+
+/* ========================================
+   10. PREGUNTAS FRECUENTES
+======================================== */
+
+.contenedor-faq-boletin {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: var(--xl);
+
+    padding-block: var(--xxl);
+}
+
+#preguntas h2 {
+    margin-bottom: var(--md);
+}
+
+.lista-preguntas {
+    border-top: 1px solid var(--color-surface);
+}
+
+.lista-preguntas details {
+    border-bottom: 1px solid var(--color-surface);
+}
+
+.lista-preguntas summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sm);
+
+    padding-block: var(--md);
+
+    font-size: 0.9rem;
+    font-weight: var(--fw-medium);
+
+    list-style: none;
+    cursor: pointer;
+}
+
+/* Elimina el indicador desplegable original */
+
+.lista-preguntas summary::-webkit-details-marker {
+    display: none;
+}
+
+.lista-preguntas summary i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 1.2rem;
+    height: 1.2rem;
+
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+
+    border-radius: 50%;
+
+    font-size: 0.65rem;
+
+    transition: transform 0.3s ease;
+}
+
+/* Gira el icono cuando la pregunta está abierta */
+
+.lista-preguntas details[open] summary i {
+    transform: rotate(45deg);
+}
+
+.lista-preguntas details p {
+    padding-bottom: var(--md);
+}
+
+
+/* ========================================
+   11. BOLETÍN
+======================================== */
+
+.boletin {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sm);
+}
+
+.boletin form {
+    margin-top: var(--xs);
+}
+
+
+/* ========================================
+   12. TESTIMONIOS
+======================================== */
+
+#testimonios {
+    padding-block: var(--xxl);
+}
+
+#testimonios .encabezado-seccion {
+    margin-bottom: var(--lg);
+}
+
+.carrusel-testimonios {
+    display: flex;
+    flex-direction: column;
+    gap: var(--md);
+}
+
+
+/* Lista horizontal desplazable */
+
+.lista-testimonios {
+    display: flex;
+    gap: var(--sm);
+
+    overflow-x: auto;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: none;
+}
+
+/* Oculta la barra de desplazamiento */
+
+.lista-testimonios::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* Cada testimonio ocupa el 85% del carrusel en móvil */
+
+.lista-testimonios li {
+    flex: 0 0 85%;
+
+    scroll-snap-align: start;
+}
+
+
+/* Tarjetas */
+
+.tarjeta-testimonio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--md);
+
+    height: 100%;
+    padding: var(--md);
+
+    background-color: var(--color-surface);
+    border-radius: var(--radius-tarjeta);
+
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+
+/* Información del autor */
+
+.autor-testimonio {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.autor-testimonio strong {
+    font-size: 1rem;
+    font-weight: var(--fw-semibold);
+}
+
+.autor-testimonio span {
+    font-size: 0.8rem;
+}
+
+.tarjeta-testimonio blockquote p {
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+
+/* Testimonio destacado inicialmente */
+
+.tarjeta-testimonio.destacado {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.tarjeta-testimonio.destacado p {
+    color: var(--color-on-accent);
+}
+
+
+/* Testimonio seleccionado mediante un enlace */
+
+.lista-testimonios li:target .tarjeta-testimonio {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.lista-testimonios li:target p {
+    color: var(--color-on-accent);
+}
+
+
+/* Quita el destacado inicial al seleccionar otro */
+
+.lista-testimonios:has(li:target)
+li:not(:target) .tarjeta-testimonio.destacado {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+.lista-testimonios:has(li:target)
+li:not(:target) .tarjeta-testimonio.destacado p {
+    color: var(--color-muted);
+}
+
+
+/* ========================================
+   13. INDICADORES DEL CARRUSEL
+======================================== */
+
+.controles-carrusel {
+    display: flex;
+    justify-content: center;
+}
+
+.indicadores-testimonios {
+    display: flex;
+    align-items: center;
+    gap: var(--xs);
+}
+
+.indicadores-testimonios a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 2.75rem;
+    height: 2.75rem;
+
+    border-radius: 50%;
+    background-color: var(--color-surface);
+
+    transition: background-color 0.3s ease;
+}
+
+/* Círculo interior del indicador */
+
+.indicadores-testimonios a::before {
+    content: "";
+
+    width: 0.5rem;
+    height: 0.5rem;
+
+    border-radius: 50%;
+    background-color: var(--color-muted);
+}
+
+.indicadores-testimonios a:hover {
+    background-color: var(--color-accent);
+}
+
+.indicadores-testimonios a:hover::before {
+    background-color: var(--color-on-accent);
+}
+
+
+/* Primer indicador seleccionado por defecto */
+
+.carrusel-testimonios:not(:has(li:target))
+.indicadores-testimonios a:first-child {
+    background-color: var(--color-accent);
+}
+
+
+/* Indicador correspondiente al testimonio seleccionado */
+
+.carrusel-testimonios:has(#testimonial-1:target)
+a[href="#testimonial-1"],
+
+.carrusel-testimonios:has(#testimonial-2:target)
+a[href="#testimonial-2"],
+
+.carrusel-testimonios:has(#testimonial-3:target)
+a[href="#testimonial-3"] {
+    background-color: var(--color-accent);
+}
+
+.indicadores-testimonios a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   14. FOOTER
+======================================== */
+
+.pie-pagina {
+    padding-block: var(--lg);
+
+    background-color: var(--color-footer);
+}
+
+.pie-pagina .contenedor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sm);
+
+    text-align: center;
+}
+
+.pie-pagina p,
+.pie-pagina a {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+.pie-pagina nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--md);
+}
+
+.pie-pagina a:hover {
+    color: var(--color-accent);
+}
+
+
+/* ========================================
+   15. TABLETS
+   Pantallas desde 768px
+======================================== */
+
+@media (min-width: 768px) {
+
+    h1 {
+        font-size: 3.5rem;
+    }
+
+    h2 {
+        font-size: 2.25rem;
+    }
+
+    /* Navegación horizontal */
+
+    .contenedor-navegacion {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .navegacion-principal {
+        gap: var(--md);
+    }
+
+    /* Hero */
+
+    .hero {
+        padding-block: 7rem;
+    }
+
+    /* Nosotros */
+
+    #nosotros {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--xl);
+    }
+
+    /* Servicios */
+
+    #servicios {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--xl);
+    }
+
+    /* Preguntas frecuentes y boletín */
+
+    .contenedor-faq-boletin {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--xl);
+    }
+
+    /* Testimonios */
+
+    .lista-testimonios li {
+        flex-basis: 46%;
+    }
+
+    .controles-carrusel {
+        justify-content: flex-end;
+    }
+
+    /* Footer */
+
+    .pie-pagina .contenedor {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+}
+
+
+/* ========================================
+   16. ESCRITORIO
+   Pantallas desde 1024px
+======================================== */
+
+@media (min-width: 1024px) {
+
+    h1 {
+        font-size: 4.5rem;
+    }
+
+    h2 {
+        font-size: 2.75rem;
+    }
+
+    h3 {
+        font-size: 1.3rem;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+
+    /* Header */
+
+    .navegacion-principal {
+        gap: var(--lg);
+    }
+
+    /* Hero */
+
+    .hero {
+        padding-block: 8rem 10rem;
+    }
+
+    /* Nosotros */
+
+    #nosotros {
+        gap: var(--xxl);
+    }
+
+    .imagen-nosotros img {
+        aspect-ratio: 1.1 / 1;
+    }
+
+    /* Servicios */
+
+    #servicios {
+        gap: var(--xxl);
+    }
+
+    .lista-servicios {
+        gap: var(--lg);
+    }
+
+    .icono-servicio {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+
+    /* Preguntas frecuentes y boletín */
+
+    .contenedor-faq-boletin {
+        gap: var(--xxl);
+    }
+
+    /* Testimonios */
+
+    .lista-testimonios li {
+        flex-basis: 42%;
+    }
+
+    .tarjeta-testimonio {
+        padding: var(--lg);
+    }
+
+    .tarjeta-testimonio blockquote p {
+        font-size: 0.95rem;
+    }
+}
+
+
+/* ========================================
+   17. ACCESIBILIDAD DE MOVIMIENTO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html,
+    .lista-testimonios {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
 }
